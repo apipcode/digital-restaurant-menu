@@ -27,28 +27,28 @@ export default function MenuPage() {
   const categories: (Category | 'All')[] = ['All', 'Food', 'Drink', 'Dessert'];
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24">
+    <div className="min-h-screen bg-buttermilk-50 pb-24 font-sans text-walnut-900 selection:bg-gold-200 selection:text-walnut-900">
       {/* Navbar */}
-      <nav className="bg-white sticky top-0 z-30 shadow-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="bg-orange-600 p-2 rounded-lg">
-              <ChefHat className="text-white" size={24} />
+      <nav className="bg-white/80 backdrop-blur-md sticky top-0 z-30 shadow-sm border-b border-walnut-100 transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="bg-walnut-900 p-2 rounded-full text-buttermilk-100 group-hover:scale-105 transition-transform duration-300">
+              <ChefHat size={28} strokeWidth={1.5} />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-              BiteTrack
+            <span className="font-serif text-2xl font-bold text-walnut-900 tracking-tight">
+              Artisan<span className="text-gold-600">.</span>
             </span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="text-gray-600 hover:text-orange-600 font-medium transition-colors"
+              className="text-walnut-600 hover:text-gold-600 font-medium transition-colors text-sm uppercase tracking-wide"
             >
               Home
             </Link>
             <Link
               href="/admin"
-              className="p-2 text-gray-500 hover:text-orange-600 transition-colors rounded-full hover:bg-orange-50"
+              className="p-2 text-walnut-400 hover:text-gold-600 transition-colors rounded-full hover:bg-walnut-50"
             >
               <LogIn size={24} />
             </Link>
@@ -57,31 +57,31 @@ export default function MenuPage() {
       </nav>
 
       {/* Hero / Filter Section */}
-      <div className="bg-white border-b border-gray-100 sticky top-16 z-20 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4 space-y-4">
+      <div className="bg-white border-b border-walnut-100 sticky top-20 z-20 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
           {/* Search */}
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+          <div className="relative max-w-2xl mx-auto">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-walnut-400" size={20} />
             <input
               type="text"
-              placeholder="Search delicious items..."
+              placeholder="Search for croissants, coffee..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-orange-500 outline-none text-gray-800 placeholder-gray-400"
+              className="w-full pl-12 pr-4 py-3 bg-walnut-50 border border-walnut-200 rounded-full focus:ring-2 focus:ring-gold-500 focus:border-transparent outline-none text-walnut-900 placeholder-walnut-400 transition-shadow shadow-inner"
             />
           </div>
 
           {/* Categories */}
-          <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+          <div className="flex justify-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={clsx(
-                  "px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-all",
+                  "px-6 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 border",
                   selectedCategory === cat
-                    ? "bg-orange-600 text-white shadow-md shadow-orange-200"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    ? "bg-walnut-900 text-white border-walnut-900 shadow-lg transform scale-105"
+                    : "bg-transparent text-walnut-600 border-walnut-200 hover:border-gold-400 hover:text-gold-600"
                 )}
               >
                 {cat}
@@ -92,13 +92,17 @@ export default function MenuPage() {
       </div>
 
       {/* Menu Grid */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {filteredItems.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-gray-500 text-lg">No items found matching your criteria.</p>
+          <div className="text-center py-24">
+            <div className="inline-block p-6 rounded-full bg-walnut-100 text-walnut-400 mb-6">
+              <Search size={48} />
+            </div>
+            <h3 className="text-2xl font-serif text-walnut-900 mb-2">No items found</h3>
+            <p className="text-walnut-600">Try adjusting your search or category filter.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {filteredItems.map((item) => (
               <MenuCard key={item.id} item={item} />
             ))}
@@ -109,12 +113,12 @@ export default function MenuPage() {
       {/* Floating Cart Button */}
       <button
         onClick={() => setIsCartOpen(true)}
-        className="fixed bottom-6 right-6 bg-gray-900 text-white p-4 rounded-full shadow-2xl hover:bg-gray-800 transition-transform hover:scale-105 active:scale-95 z-40 flex items-center justify-center group"
+        className="fixed bottom-8 right-8 bg-walnut-900 text-white p-5 rounded-full shadow-2xl hover:bg-gold-600 transition-all duration-300 hover:scale-110 active:scale-95 z-40 flex items-center justify-center group"
       >
         <div className="relative">
           <ShoppingCart size={24} className="group-hover:animate-bounce" />
           {cartItemCount > 0 && (
-            <span className="absolute -top-3 -right-3 bg-red-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-gray-900">
+            <span className="absolute -top-3 -right-3 bg-gold-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-walnut-900 shadow-sm">
               {cartItemCount}
             </span>
           )}

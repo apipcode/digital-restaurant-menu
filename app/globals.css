@@ -1,29 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  --color-orange-50: #fff7ed;
-  --color-orange-100: #ffedd5;
-  --color-orange-200: #fed7aa;
-  --color-orange-300: #fdba74;
-  --color-orange-400: #fb923c;
-  --color-orange-500: #f97316;
-  --color-orange-600: #ea580c;
-  --color-orange-700: #c2410c;
-  --color-orange-800: #9a3412;
-  --color-orange-900: #7c2d12;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+
+  --color-walnut-50: #fdfbf7;
+  --color-walnut-100: #f7f1e6;
+  --color-walnut-200: #ece0cd;
+  --color-walnut-300: #dec5a3;
+  --color-walnut-400: #cea376;
+  --color-walnut-500: #c08552;
+  --color-walnut-600: #b26d40;
+  --color-walnut-700: #955636;
+  --color-walnut-800: #7a462f;
+  --color-walnut-900: #3d2b1f;
+  /* Primary: Deep Walnut Brown */
+  --color-walnut-950: #2b1d14;
+
+  --color-buttermilk-50: #fdfbf6;
+  --color-buttermilk-100: #f9f5ea;
+  --color-buttermilk-200: #f5e6ca;
+  /* Secondary: Creamy Buttermilk */
+  --color-buttermilk-300: #efcf99;
+  --color-buttermilk-400: #e8b164;
+  --color-buttermilk-500: #e2943e;
+  --color-buttermilk-600: #d4762e;
+  --color-buttermilk-700: #b05c28;
+  --color-buttermilk-800: #8d4926;
+  --color-buttermilk-900: #723d23;
+
+  --color-gold-50: #fbf9eb;
+  --color-gold-100: #f5f0cd;
+  --color-gold-200: #ebe09b;
+  --color-gold-300: #dfca64;
+  --color-gold-400: #d4b238;
+  --color-gold-500: #b8860b;
+  /* Accent: Burnt Gold */
+  --color-gold-600: #a16d08;
+  --color-gold-700: #80510a;
+  --color-gold-800: #6b410f;
+  --color-gold-900: #593512;
 }
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 61, 43, 31;
+  /* Walnut 900 */
+  --background-start-rgb: 253, 251, 247;
+  /* Walnut 50 */
+  --background-end-rgb: 245, 230, 202;
+  /* Buttermilk 200 (light) */
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  background-color: var(--color-buttermilk-50);
+  background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+  /* Subtle texture */
 }
 
 @layer utilities {
@@ -38,16 +69,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-walnut-100);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #fb923c;
-  /* orange-400 */
+  background: var(--color-gold-400);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
-  /* orange-500 */
+  background: var(--color-gold-500);
 }

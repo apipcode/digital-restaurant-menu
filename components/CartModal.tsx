@@ -4,7 +4,7 @@ import { useCartStore } from "@/store/cartStore";
 import { X, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
 import clsx from "clsx";
-import { calculateCartTotal, formatCurrency, generateBill } from "@/utils/cartUtils";
+import { calculateCartTotal, generateBill } from "@/utils/cartUtils";
 
 interface CartModalProps {
     isOpen: boolean;
@@ -26,40 +26,47 @@ export default function CartModal({ isOpen, onClose }: CartModalProps) {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-            <div className="bg-white rounded-2xl w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-orange-50">
-                    <div className="flex items-center gap-2">
-                        <ShoppingBag className="text-orange-600" />
-                        <h2 className="text-xl font-bold text-gray-800">Your Order</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-walnut-900/40 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+            <div className="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300 border border-walnut-100">
+                {/* Header */}
+                <div className="p-5 border-b border-walnut-100 flex items-center justify-between bg-buttermilk-50">
+                    <div className="flex items-center gap-3">
+                        <div className="bg-walnut-100 p-2 rounded-full text-walnut-900">
+                            <ShoppingBag size={20} />
+                        </div>
+                        <h2 className="text-xl font-serif font-bold text-walnut-900">Your Order</h2>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 hover:bg-orange-100 rounded-full text-gray-500 transition-colors"
+                        className="p-2 hover:bg-walnut-100 rounded-full text-walnut-500 transition-colors"
                     >
                         <X size={20} />
                     </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                {/* Cart Items */}
+                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-white">
                     {cart.length === 0 ? (
-                        <div className="text-center py-10 text-gray-500">
-                            <p>Your cart is empty.</p>
-                            <p className="text-sm mt-2">Add some delicious items!</p>
+                        <div className="text-center py-12">
+                            <div className="inline-block p-4 rounded-full bg-buttermilk-50 text-walnut-300 mb-4">
+                                <ShoppingBag size={48} />
+                            </div>
+                            <p className="text-walnut-900 font-serif text-lg mb-1">Your cart is empty.</p>
+                            <p className="text-sm text-walnut-500">Add some delicious items from the menu!</p>
                         </div>
                     ) : (
                         cart.map((item) => (
                             <div
                                 key={item.id}
-                                className="flex items-center justify-between gap-4 p-3 bg-white border border-gray-100 rounded-lg shadow-sm"
+                                className="flex items-center justify-between gap-4 p-4 bg-buttermilk-50/50 border border-walnut-50 rounded-2xl hover:border-walnut-200 transition-colors"
                             >
                                 <div className="flex-1">
-                                    <h3 className="font-semibold text-gray-800">{item.name}</h3>
-                                    <p className="text-orange-600 font-medium">
+                                    <h3 className="font-serif font-bold text-walnut-900 text-lg">{item.name}</h3>
+                                    <p className="text-gold-600 font-medium">
                                         ${(item.price * item.quantity).toFixed(2)}
                                     </p>
                                 </div>
-                                <div className="flex items-center gap-3 bg-gray-50 rounded-lg p-1">
+                                <div className="flex items-center gap-3 bg-white border border-walnut-100 rounded-xl p-1 shadow-sm">
                                     <button
                                         onClick={() => {
                                             if (item.quantity > 1) {
@@ -68,18 +75,18 @@ export default function CartModal({ isOpen, onClose }: CartModalProps) {
                                                 removeFromCart(item.id);
                                             }
                                         }}
-                                        className="p-1 hover:bg-white rounded-md transition-colors shadow-sm"
+                                        className="p-1.5 hover:bg-walnut-50 rounded-lg transition-colors"
                                     >
-                                        <Minus size={16} className="text-gray-600" />
+                                        <Minus size={16} className="text-walnut-600" />
                                     </button>
-                                    <span className="font-bold w-6 text-center text-gray-800">
+                                    <span className="font-bold w-6 text-center text-walnut-900 tabular-nums">
                                         {item.quantity}
                                     </span>
                                     <button
                                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                        className="p-1 hover:bg-white rounded-md transition-colors shadow-sm"
+                                        className="p-1.5 hover:bg-walnut-50 rounded-lg transition-colors"
                                     >
-                                        <Plus size={16} className="text-gray-600" />
+                                        <Plus size={16} className="text-walnut-600" />
                                     </button>
                                 </div>
                             </div>
@@ -87,10 +94,11 @@ export default function CartModal({ isOpen, onClose }: CartModalProps) {
                     )}
                 </div>
 
-                <div className="p-4 border-t border-gray-100 bg-gray-50">
-                    <div className="flex justify-between items-center mb-4">
-                        <span className="text-gray-600">Total</span>
-                        <span className="text-2xl font-bold text-gray-900">
+                {/* Footer */}
+                <div className="p-6 border-t border-walnut-100 bg-buttermilk-50">
+                    <div className="flex justify-between items-center mb-6">
+                        <span className="text-walnut-600 font-medium uppercase tracking-wider text-sm">Total</span>
+                        <span className="text-3xl font-serif font-bold text-walnut-900">
                             ${total.toFixed(2)}
                         </span>
                     </div>
@@ -98,10 +106,10 @@ export default function CartModal({ isOpen, onClose }: CartModalProps) {
                         onClick={handleCheckout}
                         disabled={cart.length === 0}
                         className={clsx(
-                            "w-full py-3 rounded-xl font-bold text-lg transition-all active:scale-95",
+                            "w-full py-4 rounded-xl font-bold text-lg transition-all active:scale-95 shadow-lg",
                             cart.length === 0
-                                ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                                : "bg-orange-600 text-white hover:bg-orange-700 shadow-lg shadow-orange-200"
+                                ? "bg-walnut-200 text-walnut-400 cursor-not-allowed shadow-none"
+                                : "bg-walnut-900 text-white hover:bg-gold-600 hover:shadow-xl"
                         )}
                     >
                         Place Order
