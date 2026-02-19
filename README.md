@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍽️ BiteTrack: Digital Menu SaaS
 
-## Getting Started
+**BiteTrack** is a minimal SaaS solution designed for restaurants to digitize their menus and handle local table orders efficiently. It provides a seamless mobile-first experience for customers and an easy-to-use dashboard for restaurant administrators.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-38B2AC)
+![Zustand](https://img.shields.io/badge/State_Management-Zustand-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+-   **📱 Customer Mobile View**: A responsive, appetizer-first interface for customers to browse the menu.
+-   **🛒 Global Cart State**: Seamless cart management powered by **Zustand**, persisting across the session.
+-   **👨‍💼 Admin Dashboard**: A simple yet powerful interface to add, edit, and remove menu items.
+-   **🔍 Smart Filtering & Search**: Quickly find items by category (Food, Drink, Dessert) or name.
+-   **🧾 Checkout Simulation**: Generates a digital bill summary for easy order tracking.
+-   **🎨 Premium UI**: Designed with a warm, appetizing color palette and smooth micro-interactions.
+
+## 🛠️ Tech Stack
+
+-   **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+-   **Language**: [TypeScript](https://www.typescriptlang.org/)
+-   **Styling**: [Tailwind CSS](https://tailwindcss.com/) & [Lucide React](https://lucide.dev/) (Icons)
+-   **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+
+## 🚀 Installation & Getting Started
+
+Follow these steps to set up the project locally:
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/bitetrack.git
+    cd bitetrack
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open the application:**
+    -   Customer View: [http://localhost:3000](http://localhost:3000)
+    -   Admin Dashboard: [http://localhost:3000/admin](http://localhost:3000/admin)
+
+## 📂 Project Structure
+
+```
+├── app/
+│   ├── page.tsx          # Customer View (Menu Grid, Filters)
+│   ├── admin/
+│   │   └── page.tsx      # Admin Dashboard (Manage Menu)
+│   ├── layout.tsx        # Root Layout
+│   └── globals.css       # Global Styles & Tailwind
+├── components/
+│   ├── admin/
+│   │   ├── AdminItemForm.tsx # Admin Form Component
+│   │   └── AdminMenuList.tsx # Admin List Component
+│   ├── MenuCard.tsx      # Reusable Menu Item Component
+│   └── CartModal.tsx     # Shopping Cart Modal
+├── store/
+│   └── cartStore.ts      # Zustand Global Store
+├── utils/
+│   └── cartUtils.ts      # Utility Functions
+├── data/
+│   └── menuItems.ts      # Initial Data
+├── types/
+│   └── index.ts          # TypeScript Definitions
+└── public/               # Static Assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📄 License
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This project is licensed under the [MIT License](LICENSE).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made with ❤️ by [Your Name]
