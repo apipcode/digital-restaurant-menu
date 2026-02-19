@@ -101,26 +101,6 @@ The management interface for restaurant staff.
 └── public/               # Static Assets
 ```
 
-## 🚀 Deployment
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new).
-
-### Quick Deploy with Vercel CLI
-
-1.  **Install Vercel CLI** (optional, but recommended):
-    ```bash
-    npm i -g vercel
-    ```
-2.  **Deploy**:
-    ```bash
-    npx vercel
-    ```
-3.  Follow the prompts to log in and link your project.
-4.  **Production Deployment**:
-    ```bash
-    npx vercel --prod
-    ```
-
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
